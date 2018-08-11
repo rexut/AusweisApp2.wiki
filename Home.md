@@ -22,3 +22,19 @@ sudo apt-get install qt59svg
 sudo apt-get install qt59doc
 sudo apt-get install qt59creator
 ```
+
+## Install OpenSSL 1.1.0
+
+* https://talk.plesk.com/threads/upgrade-openssl-by-vendor.345412/#post-836523
+* https://launchpad.net/~ondrej
+  * https://launchpad.net/~ondrej/+archive/ubuntu/nginx
+
+```
+sudo add-apt-repository ppa:ondrej/nginx
+sudo apt-get update
+sudo apt-get upgrade
+```
+```
+sudo apt-get install libssl-dev
+sudo apt-get install libssl-doc
+```
