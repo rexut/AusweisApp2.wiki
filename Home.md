@@ -203,7 +203,7 @@ cd -
 cd AusweisApp2-build && \
 make cppcheck.report && \
 make all && \
-make test && \
+make test || true && \
 make doxy && \
 cd -
 ```
@@ -213,10 +213,39 @@ Scanning dependencies of target cppcheck.report
 Generating cppcheck.xml
 Built target cppcheck.report
 </pre><u>AusweisApp (all):</u><pre>
-Scanning dependencies of target all
+Scanning dependencies of target AusweisAppRcc
+[  0%] Built target AusweisAppRcc
 </pre>...<pre>
+Scanning dependencies of target AusweisAppWidget
+[ 36%] Building CXX object src/widget/CMakeFiles/AusweisAppWidget.dir/AboutDialog.cpp.o
+.../AusweisApp2/src/widget/AboutDialog.cpp: <b>In constructor ‘governikus::AboutDialog::AboutDialog(QWidget*)’:</b>
+.../AusweisApp2/src/widget/AboutDialog.cpp:49:14: <b>warning: declaration of ‘size’ shadows a member of 'this' [-Wshadow]</b>
+  const QSize size = icon.actualSize(QSize(64, 64));
+              ^
+At global scope:
+cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
 </pre>...<pre>
+[ 37%] Building CXX object src/widget/CMakeFiles/AusweisAppWidget.dir/AppQtMainWidget.cpp.o
+.../AusweisApp2/src/widget/AppQtMainWidget.cpp: <b>In member function ‘void governikus::AppQtMainWidget::refreshLanguageButton()’:</b>
+.../AusweisApp2/src/widget/AppQtMainWidget.cpp:588:14: <b>warning: declaration of ‘locale’ shadows a member of 'this' [-Wshadow]</b>
+  const auto& locale = LanguageLoader::getInstance().getUsedLocale();
+              ^
+At global scope:
+cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
 </pre>...<pre>
+[ 39%] Building CXX object src/widget/CMakeFiles/AusweisAppWidget.dir/SetupAssistantWizard.cpp.o
+.../AusweisApp2/src/widget/SetupAssistantWizard.cpp: <b>In member function ‘QString governikus::SetupAssistantWizard::createAccessibleName(const QString&, const QString&) const’:</b>
+.../AusweisApp2/src/widget/SetupAssistantWizard.cpp:74:7: <b>warning: declaration of ‘result’ shadows a member of 'this' [-Wshadow]</b>
+  auto result = pName + QStringLiteral(". ") + tr("Step %1 of %2").arg(stepIndex, pageCount) + QStringLiteral(". ") + pText;
+       ^
+At global scope:
+cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
+</pre>...<pre>
+Scanning dependencies of target Test_core_states_TermsOfUsage
+[100%] Building CXX object test/qt/CMakeFiles/Test_core_states_TermsOfUsage.dir/core/states/test_TermsOfUsage.cpp.o
+[100%] Building CXX object test/qt/CMakeFiles/Test_core_states_TermsOfUsage.dir/Test_core_states_TermsOfUsage_automoc.cpp.o
+[100%] Linking CXX executable Test_core_states_TermsOfUsage
+[100%] Built target Test_core_states_TermsOfUsage
 </pre><u>Unit tests (test):</u><pre>
 Running tests...
 Test project .../AusweisApp2-build
