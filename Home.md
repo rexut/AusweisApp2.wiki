@@ -4,7 +4,9 @@
 
 # Experiences under Ubuntu 14.04.5 LTS (trusty)
 
-## Install Qt 5.9
+## Dependencies
+
+### Install Qt 5.9
 
 * https://askubuntu.com/a/657293
 * https://launchpad.net/~beineri
@@ -23,7 +25,7 @@ sudo apt-get install qt59doc
 sudo apt-get install qt59creator
 ```
 
-## Install OpenSSL 1.1.0
+### Install OpenSSL 1.1.0
 
 * https://talk.plesk.com/threads/upgrade-openssl-by-vendor.345412/#post-836523
 * https://launchpad.net/~ondrej
@@ -39,12 +41,53 @@ sudo apt-get install libssl-dev
 sudo apt-get install libssl-doc
 ```
 
+### Install Sphinx 1.4 in a special Python 2 virtual environment
+
+* https://wiki.ubuntuusers.de/virtualenv/
+* https://packagecontrol.io/packages/Virtualenv
+* http://www.sphinx-doc.org/en/1.4/
+  * http://www.sphinx-doc.org/en/1.4/tutorial.html#install-sphinx
+
+#### Python 2 virtual environment
+
+```
+sudo apt-get install python-virtualenv
+mkdir -p $HOME/bin
+python2 -m virtualenv --python=python2 --clear --always-copy $HOME/bin/Sphinx14
+source $HOME/bin/Sphinx14/bin/activate
+python -m pip list --outdated | cut -d' ' -f1 | xargs python -m pip install --upgrade
+deactivate 
+```
+
+#### Sphinx 1.4 into the virtual environment
+
+```
+source $HOME/bin/Sphinx14/bin/activate
+python -m pip install 'sphinx<1.5'
+python -m pip install sphinx_rtd_theme
+deactivate 
+```
+
 ## Try-out
 
 ### Clone
 
 ```
 git clone git@github.com:rexut/AusweisApp2.git
+```
+
+### Buildenvironment
+
+#### Use Qt 5.9
+
+```
+source /opt/qt59/bin/qt59-env.sh 
+```
+
+#### Use Sphinx 1.4
+
+```
+source $HOME/bin/Sphinx14/bin/activate
 ```
 
 ### Configure and Build
@@ -203,8 +246,13 @@ cd -
 cd AusweisApp2-build && \
 make cppcheck.report && \
 make all && \
-make test || true && \
+make test || echo 'IGNORE TEST FAILURES' && \
+make notes && \
+make -C docs/notes/latex/de all && \
+make sdk && \
+make -C docs/sdk/latex/en all && \
 make doxy && \
+make -C docs/doxy/latex all && \
 cd -
 ```
 <details><summary>Example output (Click to expand)</summary>
