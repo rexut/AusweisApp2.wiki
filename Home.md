@@ -14,6 +14,25 @@ sudo apt-get install build-essential
 sudo apt-get install doxygen
 ```
 
+### CMake 3.5.2
+
+* https://launchpad.net/~rexut
+  * https://launchpad.net/~rexut/+archive/ubuntu/recoil
+
+```
+sudo add-apt-repository ppa:rexut/recoil
+sudo apt-get update
+sudo apt-get upgrade
+```
+```
+sudo apt-get install cmake
+```
+```
+user@host:~$ cmake --version
+cmake version 3.5.2
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+```
+
 ### Install Qt 5.9
 
 * https://askubuntu.com/a/657293
