@@ -6,6 +6,14 @@
 
 ## Dependencies
 
+### Ubuntu standard packages
+
+```
+sudo apt-get update
+sudo apt-get install build-essential
+sudo apt-get install doxygen
+```
+
 ### Install Qt 5.9
 
 * https://askubuntu.com/a/657293
@@ -39,6 +47,21 @@ sudo apt-get upgrade
 ```
 sudo apt-get install libssl-dev
 sudo apt-get install libssl-doc
+```
+
+### Install Git 1.1.0
+
+* http://www.li-pro.de/administration/ubuntu/cue/git_aktuell_halten#loesung
+* https://launchpad.net/~pdoes
+  * https://launchpad.net/~pdoes/+archive/ubuntu/ppa
+
+```
+sudo add-apt-repository ppa:pdoes/ppa
+sudo apt-get update
+sudo apt-get upgrade
+```
+```
+sudo apt-get install git
 ```
 
 ### Install Sphinx 1.4 in a special Python 2 virtual environment
