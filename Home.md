@@ -15,22 +15,20 @@ sudo apt-get install doxygen
 sudo apt-get install doxygen-latex
 sudo apt-get install graphviz
 ```
-```
+<details><summary>Version details (Click to expand)</summary>
+<pre>
 user@host:~$ g++ --version
 g++ (Ubuntu 4.8.4-2ubuntu1~14.04.4) 4.8.4
 Copyright (C) 2013 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-```
-```
+</pre><pre>
 user@host:~$ doxygen --version
 1.8.6
-```
-```
+</pre><pre>
 user@host:~$ dot -V
 dot - graphviz version 2.36.0 (20140111.2315)
-```
-```
+</pre><pre>
 user@host:~$ latex --version
 pdfTeX 3.1415926-2.5-1.40.14 (TeX Live 2013/Debian)
 kpathsea version 6.1.1
@@ -44,7 +42,8 @@ Primary author of pdfTeX: Peter Breitenlohner (eTeX)/Han The Thanh (pdfTeX).
 Compiled with libpng 1.2.49; using libpng 1.2.50
 Compiled with zlib 1.2.8; using zlib 1.2.8
 Compiled with poppler version 0.24.5
-```
+</pre>
+</details>
 
 ### CMake 3.5.2
 
@@ -59,11 +58,13 @@ sudo apt-get upgrade
 ```
 sudo apt-get install cmake
 ```
-```
+<details><summary>Version details (Click to expand)</summary>
+<pre>
 user@host:~$ cmake --version
 cmake version 3.5.2
 CMake suite maintained and supported by Kitware (kitware.com/cmake).
-```
+</pre>
+</details>
 
 ### Install Qt 5.9
 
@@ -83,10 +84,12 @@ sudo apt-get install qt59svg
 sudo apt-get install qt59doc
 sudo apt-get install qt59creator
 ```
-```
+<details><summary>Version details (Click to expand)</summary>
+<pre>
 user@host:~$ /opt/qt59/bin/qtpaths --qt-version
 5.9.6
-```
+</pre>
+</details>
 
 ### Install OpenSSL 1.1.0
 
@@ -103,10 +106,12 @@ sudo apt-get upgrade
 sudo apt-get install libssl-dev
 sudo apt-get install libssl-doc
 ```
-```
+<details><summary>Version details (Click to expand)</summary>
+<pre>
 user@host:~$ openssl version
 OpenSSL 1.1.0h  27 Mar 2018
-```
+</pre>
+</details>
 
 ### Install Oracle Java 8 JDK
 
@@ -123,16 +128,17 @@ sudo apt-get update
 sudo apt-get install oracle-java8-installer
 sudo apt-get install oracle-java8-set-default
 ```
-```
+<details><summary>Version details (Click to expand)</summary>
+<pre>
 user@host:~$ java -version
 java version "1.8.0_181"
 Java(TM) SE Runtime Environment (build 1.8.0_181-b13)
 Java HotSpot(TM) 64-Bit Server VM (build 25.181-b13, mixed mode)
-```
-```
+</pre><pre>
 user@host:~$ javac -version
 javac 1.8.0_181
-```
+</pre>
+</details>
 
 ### Install Git 2.18.0
 
@@ -148,10 +154,12 @@ sudo apt-get upgrade
 ```
 sudo apt-get install git
 ```
-```
+<details><summary>Version details (Click to expand)</summary>
+<pre>
 user@host:~$ git --version
 git version 2.18.0
-```
+</pre>
+</details>
 
 ### Install Sphinx 1.4 in a special Python 2 virtual environment
 
