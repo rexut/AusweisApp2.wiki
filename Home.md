@@ -32,6 +32,10 @@ sudo apt-get install qt59svg
 sudo apt-get install qt59doc
 sudo apt-get install qt59creator
 ```
+```
+user@host:~$ /opt/qt59/bin/qtpaths --qt-version
+5.9.6
+```
 
 ### Install OpenSSL 1.1.0
 
@@ -48,6 +52,36 @@ sudo apt-get upgrade
 sudo apt-get install libssl-dev
 sudo apt-get install libssl-doc
 ```
+```
+user@host:~$ openssl version
+OpenSSL 1.1.0h  27 Mar 2018
+```
+
+### Install Oracle Java 8 JDK
+
+* http://www.webupd8.org/2012/09/install-oracle-java-8-in-ubuntu-via-ppa.html
+* https://wiki.ubuntuusers.de/Java/Installation/Oracle_Java/Java_8/#PPA
+* https://launchpad.net/~webupd8team
+  * https://launchpad.net/~webupd8team/+archive/ubuntu/java
+
+```
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+```
+```
+sudo apt-get install oracle-java8-installer
+sudo apt-get install oracle-java8-set-default
+```
+```
+user@host:~$ java -version
+java version "1.8.0_181"
+Java(TM) SE Runtime Environment (build 1.8.0_181-b13)
+Java HotSpot(TM) 64-Bit Server VM (build 25.181-b13, mixed mode)
+```
+```
+user@host:~$ javac -version
+javac 1.8.0_181
+```
 
 ### Install Git 2.18.0
 
@@ -62,6 +96,10 @@ sudo apt-get upgrade
 ```
 ```
 sudo apt-get install git
+```
+```
+user@host:~$ git --version
+git version 2.18.0
 ```
 
 ### Install Sphinx 1.4 in a special Python 2 virtual environment
