@@ -15,8 +15,111 @@
 There are many compile errors on implicit casts of `QPointer<T>&` in signal/slot connection when building with GCC < 5.x. The following error happens when building with GCC 4.8.4:
 ```
 ... no matching function for call to ‘QObject::connect(QPointer<T>&, ...)’
+... no matching function for call to ‘QObject::disconnect(QPointer<T>&, ...)’
 ```
 It's apparently a compiler bug that fixed in GCC 5.x and later. However, working around it is not very costly, and GCC 4.8 is supposed to should be supported. Similar report in Qt Bug Database [[QTBUG-69512|https://bugreports.qt.io/browse/QTBUG-69512]].
+
+<details><summary><code>src/card/base/CardConnectionWorker.cpp</code> (Click to expand)</summary>
+<pre>
+/tmp/AusweisApp2/src/card/base/CardConnectionWorker.cpp: In constructor ‘governikus::CardConnectionWorker::CardConnectionWorker(governikus::Reader*)’:
+/tmp/AusweisApp2/src/card/base/CardConnectionWorker.cpp:21:94: error: no matching function for call to ‘governikus::CardConnectionWorker::connect(QPointer<governikus::Reader>&, void (governikus::Reader::*)(const QString&), governikus::CardConnectionWorker* const, void (governikus::CardConnectionWorker::*)(const QString&))’
+  connect(mReader, &Reader::fireCardInserted, this, &CardConnectionWorker::onReaderInfoChanged);
+                                                                                              ^
+/tmp/AusweisApp2/src/card/base/CardConnectionWorker.cpp:21:94: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::Reader>’
+  connect(mReader, &Reader::fireCardInserted, this, &CardConnectionWorker::onReaderInfoChanged);
+                                                                                              ^
+</pre>...<pre>
+/tmp/AusweisApp2/src/card/base/CardConnectionWorker.cpp:22:93: error: no matching function for call to ‘governikus::CardConnectionWorker::connect(QPointer<governikus::Reader>&, void (governikus::Reader::*)(const QString&), governikus::CardConnectionWorker* const, void (governikus::CardConnectionWorker::*)(const QString&))’
+  connect(mReader, &Reader::fireCardRemoved, this, &CardConnectionWorker::onReaderInfoChanged);
+                                                                                             ^
+/tmp/AusweisApp2/src/card/base/CardConnectionWorker.cpp:22:93: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::Reader>’
+  connect(mReader, &Reader::fireCardRemoved, this, &CardConnectionWorker::onReaderInfoChanged);
+                                                                                             ^
+</pre>...<pre>
+/tmp/AusweisApp2/src/card/base/CardConnectionWorker.cpp:23:105: error: no matching function for call to ‘governikus::CardConnectionWorker::connect(QPointer<governikus::Reader>&, void (governikus::Reader::*)(const QString&), governikus::CardConnectionWorker* const, void (governikus::CardConnectionWorker::*)(const QString&))’
+  connect(mReader, &Reader::fireCardRetryCounterChanged, this, &CardConnectionWorker::onReaderInfoChanged);
+                                                                                                         ^
+/tmp/AusweisApp2/src/card/base/CardConnectionWorker.cpp:23:105: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::Reader>’
+  connect(mReader, &Reader::fireCardRetryCounterChanged, this, &CardConnectionWorker::onReaderInfoChanged);
+                                                                                                         ^
+At global scope:
+cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
+</pre>
+</details>
+<details><summary><code>src/qml/HistoryModel.cpp</code> (Click to expand)</summary>
+<pre>
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp: In constructor ‘governikus::HistoryModel::HistoryModel(governikus::HistorySettings*, QObject*)’:
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp:122:115: error: no matching function for call to ‘governikus::HistoryModel::connect(QPointer<governikus::HistorySettings>&, void (governikus::HistorySettings::*)(), governikus::HistoryModel* const, void (governikus::HistoryModel::*)())’
+  connect(mHistorySettings, &HistorySettings::fireHistoryInfosChanged, this, &HistoryModel::onHistoryEntriesChanged);
+                                                                                                                   ^
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp:122:115: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::HistorySettings>’
+  connect(mHistorySettings, &HistorySettings::fireHistoryInfosChanged, this, &HistoryModel::onHistoryEntriesChanged);
+                                                                                                                   ^
+</pre>...<pre>
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp:123:105: error: no matching function for call to ‘governikus::HistoryModel::connect(QPointer<governikus::HistorySettings>&, void (governikus::HistorySettings::*)(bool), governikus::HistoryModel* const, void (governikus::HistoryModel::*)(bool))’
+  connect(mHistorySettings, &HistorySettings::fireEnabledChanged, this, &HistoryModel::fireEnabledChanged);
+                                                                                                         ^
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp:123:105: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::HistorySettings>’
+  connect(mHistorySettings, &HistorySettings::fireEnabledChanged, this, &HistoryModel::fireEnabledChanged);
+                                                                                                         ^
+</pre>...<pre>
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp: In member function ‘virtual bool governikus::HistoryModel::removeRows(int, int, const QModelIndex&)’:
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp:369:118: error: no matching function for call to ‘governikus::HistoryModel::disconnect(QPointer<governikus::HistorySettings>&, void (governikus::HistorySettings::*)(), governikus::HistoryModel* const, void (governikus::HistoryModel::*)())’
+  disconnect(mHistorySettings, &HistorySettings::fireHistoryInfosChanged, this, &HistoryModel::onHistoryEntriesChanged);
+                                                                                                                      ^
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp:369:118: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::HistorySettings>’
+  disconnect(mHistorySettings, &HistorySettings::fireHistoryInfosChanged, this, &HistoryModel::onHistoryEntriesChanged);
+                                                                                                                      ^
+</pre>...<pre>
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp:371:115: error: no matching function for call to ‘governikus::HistoryModel::connect(QPointer<governikus::HistorySettings>&, void (governikus::HistorySettings::*)(), governikus::HistoryModel* const, void (governikus::HistoryModel::*)())’
+  connect(mHistorySettings, &HistorySettings::fireHistoryInfosChanged, this, &HistoryModel::onHistoryEntriesChanged);
+                                                                                                                   ^
+/tmp/AusweisApp2/src/qml/HistoryModel.cpp:371:115: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::HistorySettings>’
+  connect(mHistorySettings, &HistorySettings::fireHistoryInfosChanged, this, &HistoryModel::onHistoryEntriesChanged);
+                                                                                                                   ^
+At global scope:
+cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
+</pre>
+</details>
+<details><summary><code>src/widget/DiagnosisGui.cpp</code> (Click to expand)</summary>
+<pre>
+/tmp/AusweisApp2/src/widget/DiagnosisGui.cpp: In member function ‘void governikus::DiagnosisGui::activate()’:
+/tmp/AusweisApp2/src/widget/DiagnosisGui.cpp:50:72: error: no matching function for call to ‘governikus::DiagnosisGui::connect(QPointer<governikus::DiagnosisDialog>&, void (QDialog::*)(int), governikus::DiagnosisGui* const, void (governikus::DiagnosisGui::*)())’
+  connect(mDialog, &QDialog::finished, this, &DiagnosisGui::fireFinished);
+                                                                        ^
+/tmp/AusweisApp2/src/widget/DiagnosisGui.cpp:50:72: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::DiagnosisDialog>’
+  connect(mDialog, &QDialog::finished, this, &DiagnosisGui::fireFinished);
+                                                                        ^
+At global scope:
+cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
+</pre>
+</details>
+<details><summary><code>src/widget/SetupAssistantGui.cpp</code> (Click to expand)</summary>
+<pre>
+/tmp/AusweisApp2/src/widget/SetupAssistantGui.cpp: In member function ‘void governikus::SetupAssistantGui::activate()’:
+/tmp/AusweisApp2/src/widget/SetupAssistantGui.cpp:39:123: error: no matching function for call to ‘governikus::SetupAssistantGui::connect(QPointer<governikus::SetupAssistantWizard>&, void (governikus::SetupAssistantWizard::*)(), governikus::SetupAssistantGui* const, void (governikus::SetupAssistantGui::*)())’
+   connect(mWizard, &SetupAssistantWizard::fireChangePinButtonClicked, this, &SetupAssistantGui::fireChangePinButtonClicked);
+                                                                                                                           ^
+/tmp/AusweisApp2/src/widget/SetupAssistantGui.cpp:39:123: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::SetupAssistantWizard>’
+   connect(mWizard, &SetupAssistantWizard::fireChangePinButtonClicked, this, &SetupAssistantGui::fireChangePinButtonClicked);
+                                                                                                                           ^
+At global scope:
+cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
+</pre>
+</details>
+<details><summary><code>src/widget/step/StepChooseCardGui.cpp</code> (Click to expand)</summary>
+<pre>
+/tmp/AusweisApp2/src/widget/step/StepChooseCardGui.cpp: In constructor ‘governikus::StepChooseCardGui::StepChooseCardGui(const QSharedPointer<governikus::AuthContext>&, governikus::AuthenticateStepsWidget*)’:
+/tmp/AusweisApp2/src/widget/step/StepChooseCardGui.cpp:42:105: error: no matching function for call to ‘governikus::StepChooseCardGui::connect(QPointer<governikus::ReaderDeviceGui>&, void (governikus::ReaderDeviceGui::*)(), governikus::StepChooseCardGui* const, void (governikus::StepChooseCardGui::*)())’
+  connect(mReaderDeviceGui, &ReaderDeviceGui::fireFinished, this, &StepChooseCardGui::onSubDialogFinished);
+                                                                                                         ^
+/tmp/AusweisApp2/src/widget/step/StepChooseCardGui.cpp:42:105: note:   mismatched types ‘const typename QtPrivate::FunctionPointer<Func>::Object*’ and ‘QPointer<governikus::ReaderDeviceGui>’
+  connect(mReaderDeviceGui, &ReaderDeviceGui::fireFinished, this, &StepChooseCardGui::onSubDialogFinished);
+                                                                                                         ^
+At global scope:
+cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
+</pre>
+</details>
 
 ### ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) Failed test cases
 
@@ -98,8 +201,8 @@ There are some few compile warnings about local declaration shadows another obje
 
 <details><summary><code>src/widget/AboutDialog.cpp</code> (Click to expand)</summary>
 <pre>
-.../AusweisApp2/src/widget/AboutDialog.cpp: In constructor ‘governikus::AboutDialog::AboutDialog(QWidget*)’:
-.../AusweisApp2/src/widget/AboutDialog.cpp:49:14: warning: declaration of ‘size’ shadows a member of 'this' [-Wshadow]
+/tmp/AusweisApp2/AusweisApp2/src/widget/AboutDialog.cpp: In constructor ‘governikus::AboutDialog::AboutDialog(QWidget*)’:
+/tmp/AusweisApp2/src/widget/AboutDialog.cpp:49:14: warning: declaration of ‘size’ shadows a member of 'this' [-Wshadow]
   const QSize size = icon.actualSize(QSize(64, 64));
               ^
 At global scope:
@@ -108,8 +211,8 @@ cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro
 </details>
 <details><summary><code>src/widget/AppQtMainWidget.cpp</code> (Click to expand)</summary>
 <pre>
-.../AusweisApp2/src/widget/AppQtMainWidget.cpp: In member function ‘void governikus::AppQtMainWidget::refreshLanguageButton()’:
-.../AusweisApp2/src/widget/AppQtMainWidget.cpp:588:14: warning: declaration of ‘locale’ shadows a member of 'this' [-Wshadow]
+/tmp/AusweisApp2/src/widget/AppQtMainWidget.cpp: In member function ‘void governikus::AppQtMainWidget::refreshLanguageButton()’:
+/tmp/AusweisApp2/src/widget/AppQtMainWidget.cpp:588:14: warning: declaration of ‘locale’ shadows a member of 'this' [-Wshadow]
   const auto& locale = LanguageLoader::getInstance().getUsedLocale();
               ^
 At global scope:
@@ -118,8 +221,8 @@ cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro
 </details>
 <details><summary><code>src/widget/SetupAssistantWizard.cpp</code> (Click to expand)</summary>
 <pre>
-.../AusweisApp2/src/widget/SetupAssistantWizard.cpp: In member function ‘QString governikus::SetupAssistantWizard::createAccessibleName(const QString&, const QString&) const’:
-.../AusweisApp2/src/widget/SetupAssistantWizard.cpp:74:7: warning: declaration of ‘result’ shadows a member of 'this' [-Wshadow]
+/tmp/AusweisApp2/src/widget/SetupAssistantWizard.cpp: In member function ‘QString governikus::SetupAssistantWizard::createAccessibleName(const QString&, const QString&) const’:
+/tmp/AusweisApp2/src/widget/SetupAssistantWizard.cpp:74:7: warning: declaration of ‘result’ shadows a member of 'this' [-Wshadow]
   auto result = pName + QStringLiteral(". ") + tr("Step %1 of %2").arg(stepIndex, pageCount) + QStringLiteral(". ") + pText;
        ^
 At global scope:
