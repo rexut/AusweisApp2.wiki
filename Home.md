@@ -93,11 +93,10 @@ source $HOME/bin/Sphinx14/bin/activate
 ### Configure
 
 ```
-rm -rf AusweisApp2-build && \
-mkdir AusweisApp2-build && \
-cd AusweisApp2-build && \
-cmake ../AusweisApp2 ; \
-cd -
+rm -rf "$PWD/AusweisApp2-build" && \
+mkdir "$PWD/AusweisApp2-build" && \
+cmake -E chdir "$PWD/AusweisApp2-build" \
+cmake -DCMAKE_INSTALL_PREFIX:STRING="$PWD/AusweisApp2-dist" "$PWD/AusweisApp2"
 ```
 <details><summary>Example output (Click to expand)</summary>
 <u>Compiler:</u>
@@ -127,12 +126,12 @@ cd -
 -- Generate (changes) sdk: en
 -- Generate (html) sdk: en
 -- Generate (latex) sdk: en
--- CMAKE_INSTALL_PREFIX: /home/slz/Devel/REXUT/AusweisApp2-build/dist
+-- CMAKE_INSTALL_PREFIX: .../AusweisApp2-dist
 -- CMAKE_BUILD_TYPE: DEBUG
 -- CMAKE_PREFIX_PATH: 
 -- CMAKE_INCLUDE_PATH: 
 -- CMAKE_LIBRARY_PATH: 
--- CMAKE_SYSTEM_PREFIX_PATH: /usr/local;/usr;/;/usr;/usr/local
+-- CMAKE_SYSTEM_PREFIX_PATH: /usr/local;/usr;/;/usr;.../AusweisApp2-dist
 -- CMAKE_SYSTEM_INCLUDE_PATH: /usr/include/w32api;/usr/X11R6/include;/usr/include/X11;/usr/pkg/include;/opt/csw/include;/opt/include;/usr/openwin/include
 </pre><u>CMake:</u><pre>
 <b>-- CMAKE_VERSION: 3.5.2</b>
@@ -245,17 +244,15 @@ cd -
 ### Build
 
 ```
-cd AusweisApp2-build && \
-make cppcheck.report && \
-make all && \
-make test || echo 'IGNORE TEST FAILURES' && \
-make notes && \
-make -C docs/notes/latex/de all && \
-make sdk && \
-make -C docs/sdk/latex/en all && \
-make doxy && \
-make -C doc/latex all && \
-cd -
+cmake --build "$PWD/AusweisApp2-build" --target cppcheck.report && \
+cmake --build "$PWD/AusweisApp2-build" --target all && \
+cmake --build "$PWD/AusweisApp2-build" --target test || echo 'IGNORE TEST FAILURES' && \
+cmake --build "$PWD/AusweisApp2-build" --target notes && \
+cmake -E chdir "$PWD/AusweisApp2-build/docs/notes/latex/de" make all && \
+cmake --build "$PWD/AusweisApp2-build" --target sdk && \
+cmake -E chdir "$PWD/AusweisApp2-build/docs/sdk/latex/en" make all && \
+cmake --build "$PWD/AusweisApp2-build" --target doxy && \
+cmake -E chdir "$PWD/AusweisApp2-build/doc/latex" make all
 ```
 <details><summary>Example output (Click to expand)</summary>
 <u>Static C/C++ code analysis (cppcheck):</u><pre>
@@ -667,19 +664,24 @@ Built target doxy
 ### Install
 
 ```
-cd AusweisApp2-build && \
-make install && \
-mkdir -p dist/share/doc/AusweisApp2/notes && \
-cp -av docs/notes/html/de dist/share/doc/AusweisApp2/notes/html && \
-cp -av docs/notes/singlehtml/de dist/share/doc/AusweisApp2/notes/singlehtml && \
-cp -av docs/notes/latex/de/AusweisApp2*.pdf dist/share/doc/AusweisApp2/notes && \
-mkdir -p dist/share/doc/AusweisApp2/sdk && \
-cp -av docs/sdk/html/en dist/share/doc/AusweisApp2/sdk/html && \
-cp -av docs/sdk/latex/en/AusweisApp2*.pdf dist/share/doc/AusweisApp2/sdk && \
-mkdir -p dist/share/doc/AusweisApp2/internal && \
-cp -av doc/html dist/share/doc/AusweisApp2/internal/html && \
-cp -av doc/latex/refman*.pdf dist/share/doc/AusweisApp2/internal && \
-cd -
+cmake --build "$PWD/AusweisApp2-build" --target install && \
+mkdir -p "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/notes" && \
+cp -av "$PWD/AusweisApp2-build/docs/notes/html/de" \
+       "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/notes/html" && \
+cp -av "$PWD/AusweisApp2-build/docs/notes/singlehtml/de" \
+       "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/notes/singlehtml" && \
+cp -av "$PWD/AusweisApp2-build/docs/notes/latex/de/AusweisApp2"*.pdf \
+       "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/notes" && \
+mkdir -p "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/sdk" && \
+cp -av "$PWD/AusweisApp2-build/docs/sdk/html/en" \
+       "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/sdk/html" && \
+cp -av "$PWD/AusweisApp2-build/docs/sdk/latex/en/AusweisApp2"*.pdf \
+       "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/sdk" && \
+mkdir -p "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/internal" && \
+cp -av "$PWD/AusweisApp2-build/doc/html" \
+       "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/internal/html" && \
+cp -av "$PWD/AusweisApp2-build/doc/latex/refman"*.pdf \
+       "$PWD/AusweisApp2-dist/share/doc/AusweisApp2/internal"
 ```
 <details><summary>Example output (Click to expand)</summary>
 <u>Application install:</u><pre>
@@ -688,65 +690,66 @@ cd -
 </pre>...<pre>
 Install the project...
 -- Install configuration: "DEBUG"
--- Installing: .../AusweisApp2-build/dist/bin/AusweisApp2
--- Set runtime path of ".../AusweisApp2-build/dist/bin/AusweisApp2" to ""
+-- Installing: .../AusweisApp2-dist/bin/AusweisApp2
+-- Set runtime path of ".../AusweisApp2-dist/bin/AusweisApp2" to ""
 -- fixup_bundle
---   app='.../AusweisApp2-build/dist/bin/AusweisApp2'
+--   app='.../AusweisApp2-dist/bin/AusweisApp2'
 --   libs=''
 --   dirs=''
 -- fixup_bundle: preparing...
 -- fixup_bundle: copying...
--- 1/22: *NOT* copying '.../AusweisApp2-build/dist/bin/AusweisApp2'
+-- 1/22: *NOT* copying '.../AusweisApp2-dist/bin/AusweisApp2'
 -- 2/22: copying '/opt/qt59/lib/libQt5Bluetooth.so.5'
--- Removed runtime path from ".../AusweisApp2-build/dist/bin/libQt5Bluetooth.so.5"
+-- Removed runtime path from ".../AusweisApp2-dist/bin/libQt5Bluetooth.so.5"
 -- 3/22: copying '/opt/qt59/lib/libQt5Core.so.5'
 -- 4/22: copying '/opt/qt59/lib/libQt5DBus.so.5'
--- Removed runtime path from ".../AusweisApp2-build/dist/bin/libQt5DBus.so.5"
+-- Removed runtime path from ".../AusweisApp2-dist/bin/libQt5DBus.so.5"
 -- 5/22: copying '/opt/qt59/lib/libQt5Gui.so.5'
--- Removed runtime path from ".../AusweisApp2-build/dist/bin/libQt5Gui.so.5"
+-- Removed runtime path from ".../AusweisApp2-dist/bin/libQt5Gui.so.5"
 -- 6/22: copying '/opt/qt59/lib/libQt5Network.so.5'
--- Removed runtime path from ".../AusweisApp2-build/dist/bin/libQt5Network.so.5"
+-- Removed runtime path from ".../AusweisApp2-dist/bin/libQt5Network.so.5"
 -- 7/22: copying '/opt/qt59/lib/libQt5Qml.so.5'
--- Removed runtime path from ".../AusweisApp2-build/dist/bin/libQt5Qml.so.5"
+-- Removed runtime path from ".../AusweisApp2-dist/bin/libQt5Qml.so.5"
 -- 8/22: copying '/opt/qt59/lib/libQt5Svg.so.5'
--- Removed runtime path from ".../AusweisApp2-build/dist/bin/libQt5Svg.so.5"
+-- Removed runtime path from ".../AusweisApp2-dist/bin/libQt5Svg.so.5"
 -- 9/22: copying '/opt/qt59/lib/libQt5WebSockets.so.5'
--- Removed runtime path from ".../AusweisApp2-build/dist/bin/libQt5WebSockets.so.5"
+-- Removed runtime path from ".../AusweisApp2-dist/bin/libQt5WebSockets.so.5"
 -- 10/22: copying '/opt/qt59/lib/libQt5Widgets.so.5'
--- Removed runtime path from ".../AusweisApp2-build/dist/bin/libQt5Widgets.so.5"
+-- Removed runtime path from ".../AusweisApp2-dist/bin/libQt5Widgets.so.5"
 -- 11/22: copying '/opt/qt59/lib/libQt5Xml.so.5'
--- Removed runtime path from ".../AusweisApp2-build/dist/bin/libQt5Xml.so.5"
+-- Removed runtime path from ".../AusweisApp2-dist/bin/libQt5Xml.so.5"
 -- fixup_bundle: fixing...
--- 12/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/AusweisApp2'
--- 13/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5Bluetooth.so.5'
--- 14/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5Core.so.5'
--- 15/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5DBus.so.5'
--- 16/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5Gui.so.5'
--- 17/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5Network.so.5'
--- 18/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5Qml.so.5'
--- 19/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5Svg.so.5'
--- 20/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5WebSockets.so.5'
--- 21/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5Widgets.so.5'
--- 22/22: fix-up not required on this platform '.../AusweisApp2-build/dist/bin/libQt5Xml.so.5'
+-- 12/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/AusweisApp2'
+-- 13/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5Bluetooth.so.5'
+-- 14/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5Core.so.5'
+-- 15/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5DBus.so.5'
+-- 16/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5Gui.so.5'
+-- 17/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5Network.so.5'
+-- 18/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5Qml.so.5'
+-- 19/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5Svg.so.5'
+-- 20/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5WebSockets.so.5'
+-- 21/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5Widgets.so.5'
+-- 22/22: fix-up not required on this platform '.../AusweisApp2-dist/bin/libQt5Xml.so.5'
 -- fixup_bundle: cleaning up...
 -- fixup_bundle: verifying...
 -- ===========================================================================
--- Analyzing app='.../AusweisApp2-build/dist/bin/AusweisApp2'
+-- Analyzing app='.../AusweisApp2-dist/bin/AusweisApp2'
 -- bundle='.../AusweisApp2-build/dist/bin'
--- executable='.../AusweisApp2-build/dist/bin/AusweisApp2'
+-- executable='.../AusweisApp2-dist/bin/AusweisApp2'
 -- valid='1'
--- executable file 1: .../AusweisApp2-build/dist/bin/AusweisApp2
+-- executable file 1: .../AusweisApp2-dist/bin/AusweisApp2
 -- verified='1'
--- info='Verified 1 executable files in '.../AusweisApp2-build/dist/bin''
+-- info='Verified 1 executable files in '.../AusweisApp2-dist/bin''
 -- 
 -- verified='1'
 -- info=''
 -- 
 -- fixup_bundle: done
--- Installing: .../AusweisApp2-build/dist/share/applications/AusweisApp2.desktop
--- Installing: .../AusweisApp2-build/dist/translations/ausweisapp2_de.qm
--- Installing: .../AusweisApp2-build/dist/bin/AusweisApp2.rcc
--- Installing: .../AusweisApp2-build/dist/bin/config.json
--- Installing: .../AusweisApp2-build/dist/bin/qtlogging.ini
-</pre>...
+-- Installing: .../AusweisApp2-dist/share/applications/AusweisApp2.desktop
+-- Installing: .../AusweisApp2-dist/translations/ausweisapp2_de.qm
+-- Installing: .../AusweisApp2-dist/bin/AusweisApp2.rcc
+-- Installing: .../AusweisApp2-dist/bin/config.json
+-- Installing: .../AusweisApp2-dist/bin/qtlogging.ini
+</pre><u>Documentation install:</u>
+...
 </details>
