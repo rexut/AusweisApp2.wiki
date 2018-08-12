@@ -49,7 +49,7 @@ sudo apt-get install libssl-dev
 sudo apt-get install libssl-doc
 ```
 
-### Install Git 1.1.0
+### Install Git 2.18.0
 
 * http://www.li-pro.de/administration/ubuntu/cue/git_aktuell_halten#loesung
 * https://launchpad.net/~pdoes
