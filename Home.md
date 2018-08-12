@@ -12,6 +12,38 @@
 sudo apt-get update
 sudo apt-get install build-essential
 sudo apt-get install doxygen
+sudo apt-get install doxygen-latex
+sudo apt-get install graphviz
+```
+```
+user@host:~$ g++ --version
+g++ (Ubuntu 4.8.4-2ubuntu1~14.04.4) 4.8.4
+Copyright (C) 2013 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+```
+user@host:~$ doxygen --version
+1.8.6
+```
+```
+user@host:~$ dot -V
+dot - graphviz version 2.36.0 (20140111.2315)
+```
+```
+user@host:~$ latex --version
+pdfTeX 3.1415926-2.5-1.40.14 (TeX Live 2013/Debian)
+kpathsea version 6.1.1
+Copyright 2013 Peter Breitenlohner (eTeX)/Han The Thanh (pdfTeX).
+There is NO warranty.  Redistribution of this software is
+covered by the terms of both the pdfTeX copyright and
+the Lesser GNU General Public License.
+For more information about these matters, see the file
+named COPYING and the pdfTeX source.
+Primary author of pdfTeX: Peter Breitenlohner (eTeX)/Han The Thanh (pdfTeX).
+Compiled with libpng 1.2.49; using libpng 1.2.50
+Compiled with zlib 1.2.8; using zlib 1.2.8
+Compiled with poppler version 0.24.5
 ```
 
 ### CMake 3.5.2
