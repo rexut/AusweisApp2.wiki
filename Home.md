@@ -10,6 +10,10 @@
 - ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) `dirty but hramless`
 - ![#c5f015](https://placehold.it/15/c5f015/000000?text=+) `solved`
 
+### ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) Travis-CI is broken
+
+There is a Python package dependency mismatch in Alpine Linux v3.8, see Alpine bug report [[9238|https://bugs.alpinelinux.org/issues/9238]]. To solve this issue the Travis-CI setup script `resources/travis/setup.sh` should install `py2-requests` from edge in version 2.19.1-r0.
+
 ### ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) Implicit casts of `QPointer<T>&` in signal/slot connection
 
 There are many compile errors on implicit casts of `QPointer<T>&` in signal/slot connection when building with GCC < 5.x. The following error happens when building with GCC 4.8.4:
