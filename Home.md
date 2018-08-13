@@ -14,114 +14,11 @@
 
 ### ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) [#2 Implicit casts of `QPointer<T>&` in signal/slot connection](../issues/2)
 
-### ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) Failed test cases
+### ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) [#3 Failed test cases](../issues/3)
 
-There are some tests that will not run properly without unexpected errors or exceptions.
+### ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) [#4 Build artifacts were created inside sources](../issues/4)
 
-<details><summary><code>135/167 Test #135: Test_network_NetworkManager ...............................***Failed               0.21 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>136/167 Test #136: Test_network_TlsChecker ...................................***Exception: SegFault  0.40 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>144/167 Test #144: Test_remote_device_RemoteConnector ........................***Exception: Other     0.37 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>148/167 Test #148: Test_remote_device_RemoteHelper ...........................***Exception: Other     0.42 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>153/167 Test #153: Test_remote_device_RemoteTlsServer ........................***Exception: SegFault  0.31 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>154/167 Test #154: Test_remote_device_RemoteWebSocketServer ..................***Exception: Other     0.63 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>156/167 Test #156: Test_securestorage_SecureStorage ..........................***Failed               0.05 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>157/167 Test #157: Test_securestorage_TlsConfiguration .......................***Failed               0.04 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>162/167 Test #162: Test_settings_KeyPair .....................................***Exception: Other     0.47 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>164/167 Test #164: Test_settings_RemoteServiceSettings .......................***Exception: Other     0.67 sec</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-
-### ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) Build artifacts were created inside sources
-
-There are some interim artifacts that will not create inside the build directory. Instead, they are created in the source directory. This indicates a problem in CMake configuration files.
-
-<details><summary><code>resources/qml_stationary/AusweisApp2/Global/Category.jsc</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>resources/qml_stationary/AusweisApp2/Global/Constants.qmlc</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>resources/qml_stationary/AusweisApp2/Global/PlatformConstants.qmlc</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>resources/qml_stationary/AusweisApp2/Global/Utils.jsc</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>test/qml/test_Utils.qmlc</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-<details><summary><code>test/qml_stationary/AusweisApp2/Global/test_Utils.qmlc</code> (Click to expand)</summary>
-<pre>
-</pre>
-</details>
-
-### ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) Local declaration shadows another object member
-
-There are some few compile warnings about local declaration shadows another object member `[-Wshadow]`.
-
-<details><summary><code>src/widget/AboutDialog.cpp</code> (Click to expand)</summary>
-<pre>
-/tmp/AusweisApp2/AusweisApp2/src/widget/AboutDialog.cpp: In constructor ‘governikus::AboutDialog::AboutDialog(QWidget*)’:
-/tmp/AusweisApp2/src/widget/AboutDialog.cpp:49:14: warning: declaration of ‘size’ shadows a member of 'this' [-Wshadow]
-  const QSize size = icon.actualSize(QSize(64, 64));
-              ^
-At global scope:
-cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
-</pre>
-</details>
-<details><summary><code>src/widget/AppQtMainWidget.cpp</code> (Click to expand)</summary>
-<pre>
-/tmp/AusweisApp2/src/widget/AppQtMainWidget.cpp: In member function ‘void governikus::AppQtMainWidget::refreshLanguageButton()’:
-/tmp/AusweisApp2/src/widget/AppQtMainWidget.cpp:588:14: warning: declaration of ‘locale’ shadows a member of 'this' [-Wshadow]
-  const auto& locale = LanguageLoader::getInstance().getUsedLocale();
-              ^
-At global scope:
-cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
-</pre>
-</details>
-<details><summary><code>src/widget/SetupAssistantWizard.cpp</code> (Click to expand)</summary>
-<pre>
-/tmp/AusweisApp2/src/widget/SetupAssistantWizard.cpp: In member function ‘QString governikus::SetupAssistantWizard::createAccessibleName(const QString&, const QString&) const’:
-/tmp/AusweisApp2/src/widget/SetupAssistantWizard.cpp:74:7: warning: declaration of ‘result’ shadows a member of 'this' [-Wshadow]
-  auto result = pName + QStringLiteral(". ") + tr("Step %1 of %2").arg(stepIndex, pageCount) + QStringLiteral(". ") + pText;
-       ^
-At global scope:
-cc1plus: warning: unrecognized command line option "-Wno-gnu-zero-variadic-macro-arguments" [enabled by default]
-</pre>
-</details>
+### ![#1589F0](https://placehold.it/15/1589F0/000000?text=+) [#5 Local declaration shadows another object member](../issues/5)
 
 ## Dependencies
 
